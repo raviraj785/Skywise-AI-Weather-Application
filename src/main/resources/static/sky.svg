@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 310">
+  <defs>
+    <path id="cloud" d="M0 45q-5-17 27-19Q37-6 61 3q14 3 19 19 23-6 27 13 16-2 21 10Z"/>
+  </defs>
+  <g fill="#fff" opacity=".77">
+    <use href="#cloud" transform="translate(421 105) scale(.7)"/>
+    <use href="#cloud" transform="translate(615 54) scale(1.2)"/>
+    <use href="#cloud" transform="translate(956 43) scale(.62)"/>
+    <path d="M350 156h78q-9-8-34-4-15-12-44 4ZM635 115h98q-28 5-98 0Zm351-12h74V85q-19-3-26 9-34-8-48 9Z"/>
+  </g>
+  <path fill="none" stroke="#277a7b" stroke-width="2" stroke-linecap="round" d="M528 68q7 0 10 6 1-8 9-11m3 22q4-1 7 4 1-6 6-7m-56 10q5 0 8 4 1-5 6-7"/>
+</svg>

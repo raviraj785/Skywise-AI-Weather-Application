@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "Skywise Weather AI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sample weather | Patna",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=Patna&demo=true"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Live weather | Supaul",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=Supaul"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hinglish | Sample umbrella advice",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/weather/advice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Supaul\",\n  \"demo\": true,\n  \"topic\": \"UMBRELLA\",\n  \"language\": \"HINGLISH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reply identifies the AI or fallback\", function () { const r = pm.response.json(); pm.expect(r.generatedByAi).to.be.a(\"boolean\"); pm.expect(r.text).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "English | Live commute advice",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/weather/advice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Motihari\",\n  \"demo\": false,\n  \"topic\": \"COMMUTE\",\n  \"language\": \"ENGLISH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reply identifies the AI or fallback\", function () { const r = pm.response.json(); pm.expect(r.generatedByAi).to.be.a(\"boolean\"); pm.expect(r.text).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid city | 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=123"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown demo city | 404",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=Unknown&demo=true"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 310">
+  <defs>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#72beb6"/><stop offset="1" stop-color="#c0e8c2"/>
+    </linearGradient>
+    <linearGradient id="fields" x2=".2" y2="1">
+      <stop stop-color="#cee582"/><stop offset="1" stop-color="#77c692"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".7" y2=".9">
+      <stop stop-color="#5dbd77"/><stop offset="1" stop-color="#177267"/>
+    </linearGradient>
+    <linearGradient id="path" x2="0" y2="1">
+      <stop stop-color="#fef0bc"/><stop offset="1" stop-color="#e9c986"/>
+    </linearGradient>
+    <path id="blade" d="M-1 0 1-17Q6-26 8-35L4-106Q2-112 0-104L-4-30-3 0Z" fill="#fffdf6"/>
+    <g id="mill">
+      <path d="M-5 133-2 0H2L6 133Z" fill="#faf9e7"/>
+      <path d="M0 0H2L6 133H1Z" fill="#b1d2ce"/>
+      <g transform="rotate(15)">
+        <use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+        <circle r="5.8" fill="#c6e2d8"/><circle r="3.8" fill="#fff"/>
+      </g>
+    </g>
+    <g id="pine">
+      <path d="M-1 0V-22H1V0Z" fill="#305846"/>
+      <path d="M0-70-11-41-6-43-15-24-8-26-19-7Q0-3 19-7L8-26 15-24 6-43 11-41Z" fill="currentColor"/>
+      <path d="M0-70 11-41 6-43 15-24 8-26 19-7 0-5Z" fill="#044754" opacity=".25"/>
+    </g>
+    <g id="tree">
+      <path fill="currentColor" d="M0-94C16-94 29-48 25-29Q20-6-2-10C-37-13-18-93 0-94Z"/>
+      <path fill="#08484d" opacity=".25" d="M0-94C16-94 29-48 25-29Q20-6-2-10Q15-44 0-94Z"/>
+      <path stroke="#255947" stroke-width="2.4" stroke-linecap="round" fill="none" d="M0 0v-65m0 35 12-16M0-41l-9-13"/>
+    </g>
+    <g id="home">
+      <path fill="#f9f3cf" d="M0 0v-27l20-22 20 22V0Z"/>
+      <path fill="#e7cd96" d="M40-27h49V0H40Z"/>
+      <path fill="#cc6140" d="m20-49 47 0 26 24H39Z"/>
+      <path fill="#a24536" d="M-5-25 19-52h51l-3 4H21L1-25Z"/>
+      <path fill="#aa5034" d="M55-45v-14h8v21Z"/>
+      <path fill="#316761" d="M15 0v-21h10V0Zm35-20h8v11h-8Zm19 0h8v11h-8Z"/>
+      <circle fill="#366d67" cx="20" cy="-33" r="3.2"/>
+    </g>
+    <g id="tuft" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="m-6-5 4 5m3-2 1-7m3 8 5-5"/>
+    </g>
+    <g id="flowers">
+      <circle r="2" fill="#ffe8a1"/><circle cx="7" cy="-4" r="1.7" fill="#fff"/>
+      <circle cx="14" cy="1" r="1.4" fill="#ffca56"/><circle cx="-8" cy="6" r="1.9" fill="#fff4b0"/>
+    </g>
+  </defs>
+
+  <!-- A distant ridge and a second band of foothills. -->
+  <path fill="url(#far)" d="M216 295Q291 270 409 234T545 184Q589 156 637 177Q664 166 705 140T795 137Q828 141 841 158Q889 133 932 155Q966 130 1060 100V310H216Z"/>
+  <path fill="#b8e0cd" d="M569 172q31-17 68 5l27-12-27 24Z M709 138q32-23 86-1l21 6-42-2-21-6-24 12 6-9-21 8Z"/>
+  <path fill="#69b3a3" d="M395 266Q470 217 569 197T740 192Q820 167 929 179Q990 140 1060 153V310H395Z"/>
+  <path fill="#368e84" d="M456 274Q533 186 685 207C851 240 920 162 1060 183V310H456Z"/>
+  <use href="#mill" transform="translate(616 155) scale(.47)"/>
+  <use href="#mill" transform="translate(716 143) scale(.66)"/>
+  <use href="#mill" transform="translate(885 108) scale(.9)"/>
+  <path fill="#8cc981" d="M256 300Q490 197 594 214T856 244L1060 245V310H256Z"/>
+  <path fill="#62ad78" d="M307 305Q500 237 583 238T812 256L1060 256V310H307Z"/>
+  <path fill="url(#fields)" d="M315 310Q512 293 731 229C848 195 946 224 1060 172V310Z"/>
+  <path fill="#ebed93" d="M510 291Q586 277 761 233C904 202 966 228 1060 184V197Q950 230 866 230T510 291Z"/>
+  <path fill="#4caa71" d="M596 310Q738 262 886 243T1060 213V310Z"/>
+  <use href="#tree" transform="translate(842 238) scale(.52)" color="#418e5d"/>
+  <use href="#tree" transform="translate(868 236) scale(.7)" color="#1d7862"/>
+  <use href="#home" transform="translate(780 244) scale(.68)"/>
+  <path fill="url(#path)" d="M794 243C758 252 829 247 807 260S660 278 703 310H754C668 277 827 275 822 258S773 254 794 243Z"/>
+  <g color="#538c53" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="m855 261 92-23M860 255v11m17-15v11m19-16v12m21-17v11m21-16v11"/>
+  </g>
+  <path fill="url(#leaf)" d="M0 310C254 302 372 246 488 257Q596 267 688 310Z"/>
+  <path fill="#8ac86e" d="M90 310Q316 284 432 261Q540 244 670 303Q536 264 434 270T90 310Z"/>
+  <use href="#tree" transform="translate(522 279) scale(.6)" color="#3b9161"/>
+  <use href="#tree" transform="translate(485 281) scale(.94)" color="#197362"/>
+  <use href="#pine" transform="translate(450 283) scale(.74)" color="#367b57"/>
+  <path fill="#1b7b62" d="M224 310Q439 272 572 271Q462 283 417 310Z"/>
+  <path fill="#459963" d="M789 310Q853 275 965 240L1060 238V310Z"/>
+  <use href="#pine" transform="translate(929 275) scale(.92)" color="#287e62"/>
+  <use href="#pine" transform="translate(965 264) scale(1.62)" color="#1d7665"/>
+  <use href="#pine" transform="translate(1001 272) scale(1.36)" color="#195951"/>
+  <use href="#tree" transform="translate(1046 263) scale(1.64)" color="#25735b"/>
+  <path fill="#1f795e" d="M840 310Q954 244 1060 222V310Z"/>
+  <path fill="#145647" d="M907 310Q910 288 936 294Q934 273 959 278Q971 247 998 264Q1033 226 1060 253V310Z"/>
+  <g color="#378454">
+    <use href="#tuft" x="647" y="273"/><use href="#tuft" x="735" y="253"/><use href="#tuft" x="755" y="249"/>
+    <use href="#tuft" x="545" y="292"/><use href="#tuft" x="558" y="301"/>
+  </g>
+  <use href="#flowers" x="414" y="294"/><use href="#flowers" x="461" y="285"/>
+  <use href="#flowers" x="586" y="291"/><use href="#flowers" x="849" y="297"/>
+  <use href="#flowers" x="891" y="281"/><use href="#flowers" x="993" y="284"/>
+  <use href="#flowers" x="1025" y="271"/><use href="#flowers" x="1015" y="295"/>
+</svg>

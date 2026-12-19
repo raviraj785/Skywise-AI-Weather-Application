@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <title>Skywise · Weather AI</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <!-- Each icon is defined once and reused with an SVG use element. -->
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="drop" viewBox="0 0 24 24">
+        <path d="M12 2c-1 4-7.5 8-7.5 13a7.5 7.5 0 0 0 15 0C19.5 10 13 6 12 2Z" />
+        <path d="M8 15a4 4 0 0 0 3 3.5" />
+      </symbol>
+      <symbol id="wind" viewBox="0 0 24 24">
+        <path d="M2 8h10a3 3 0 1 0-3-3M3 12h16a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3" />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M1.5 12Q12-4 22.5 12q-10.5 16-21 0Z" />
+        <circle cx="12" cy="12" r="3.4" />
+      </symbol>
+      <symbol id="dial" viewBox="0 0 24 24">
+        <path d="M3 18a10 10 0 1 1 18 0ZM12 4v3M5 7l2 2M19 7l-2 2M12 15l4-5" />
+        <circle cx="12" cy="15" r="1" />
+      </symbol>
+      <symbol id="stars" viewBox="0 0 24 24">
+        <path
+          d="M10 3c.9 6.1 2 8.4 8 9.5-6 1.1-7.1 3.4-8 9.5-.9-6.1-2-8.4-8-9.5C8 11.4 9.1 9.1 10 3ZM19 1v6m-3-3h6M20 17v4m-2-2h4"
+        />
+      </symbol>
+      <symbol id="shirt" viewBox="0 0 24 24">
+        <path d="M8 3q4 6 8 0l6 3-2 6-3-1v10H7V11l-3 1-2-6Z" />
+      </symbol>
+      <symbol id="rain" viewBox="0 0 24 24">
+        <path d="M2 12a10 9 0 0 1 20 0H2ZM12 12v7a2.5 2.5 0 0 0 5 0M12 2v1" />
+      </symbol>
+      <symbol id="bus" viewBox="0 0 24 24">
+        <rect x="4" y="2.5" width="16" height="17" rx="3" />
+        <path d="M4 12h16M4 6h16M12 6v6M7 20v2m10-2v2M8 16h.5m7 0h.5" />
+      </symbol>
+      <symbol id="walk" viewBox="0 0 24 24">
+        <circle cx="14" cy="4" r="2" />
+        <path d="m7 22 4-8 2-6-5 2-2 4m7-6 3 5 4 1m-9 0 5 3 1 5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+    </svg>
+    <header class="wrap">
+      <div class="logo"><img src="logo.svg" alt="" width="39" height="39" />Skywise</div>
+      <form id="searchForm" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#search" /></svg>
+        <input
+          id="query"
+          aria-label="City name"
+          type="search"
+          placeholder="Search for a city"
+          minlength="2"
+          maxlength="80"
+          autocomplete="off"
+          required
+        />
+        <button class="searchButton" aria-label="Search">
+          <svg class="icon"><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <div class="toggle" id="units" role="group" aria-label="Temperature unit">
+        <button aria-pressed="true" value="C">°C</button
+        ><button aria-pressed="false" value="F">°F</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="toolbar">
+        <nav aria-label="Quick city search" id="cities">
+          <button>Patna</button><button>Supaul</button><button>Motihari</button><button>New Delhi</button
+          ><button>Mumbai</button>
+        </nav>
+        <select id="quick" aria-label="Quick city search">
+          <option value="" disabled>Quick cities</option>
+        </select>
+        <div class="toggle" id="mode" role="group" aria-label="Weather source">
+          <button aria-pressed="true" value="live">Live</button
+          ><button aria-pressed="false" value="demo">Demo</button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <section id="report" hidden aria-label="Weather report" aria-live="polite">
+        <div id="hero">
+          <div class="scene" aria-hidden="true"></div>
+          <div class="summary">
+            <div class="location">
+              <svg class="icon" aria-hidden="true"><use href="#pin" /></svg>
+              <h1 id="city"></h1>
+            </div>
+            <p id="time"></p>
+            <div class="temperature"><span id="temp"></span><span id="unit">°C</span></div>
+            <div class="condition"><strong id="condition"></strong><span id="feels"></span></div>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div>
+            <dt>
+              <svg class="icon"><use href="#drop" /></svg>Humidity
+            </dt>
+            <dd id="humidity"></dd>
+          </div>
+          <div>
+            <dt>
+              <svg class="icon"><use href="#wind" /></svg>Wind speed
+            </dt>
+            <dd id="windSpeed"></dd>
+          </div>
+          <div>
+            <dt>
+              <svg class="icon"><use href="#eye" /></svg>Visibility
+            </dt>
+            <dd id="visibility"></dd>
+          </div>
+          <div>
+            <dt>
+              <svg class="icon"><use href="#dial" /></svg>Pressure
+            </dt>
+            <dd id="pressure"></dd>
+          </div>
+        </dl>
+      </section>
+      <section id="planner" hidden aria-labelledby="plannerTitle">
+        <div class="plannerHeading">
+          <h2 id="plannerTitle">
+            <svg class="icon" aria-hidden="true"><use href="#stars" /></svg>Weather assistant
+          </h2>
+          <select id="language" aria-label="Advice language">
+            <option value="HINGLISH">Hinglish</option>
+            <option value="ENGLISH">English</option>
+          </select>
+        </div>
+        <p id="hint">Choose a topic for a tip based on these conditions.</p>
+        <form id="planForm">
+          <div id="topics" role="group" aria-label="Choose a topic">
+            <button type="button" value="OUTFIT" aria-pressed="true">
+              <svg class="icon"><use href="#shirt" /></svg>Outfit
+            </button>
+            <button type="button" value="COMMUTE" aria-pressed="false">
+              <svg class="icon"><use href="#bus" /></svg>Commute
+            </button>
+            <button type="button" value="UMBRELLA" aria-pressed="false">
+              <svg class="icon"><use href="#rain" /></svg>Umbrella
+            </button>
+            <button type="button" value="WALK" aria-pressed="false">
+              <svg class="icon"><use href="#walk" /></svg>Walk
+            </button>
+          </div>
+          <button id="ask">
+            Get AI advice <svg class="icon"><use href="#arrow" /></svg>
+          </button>
+        </form>
+        <div id="answer" role="status" hidden>
+          <strong id="origin"></strong>
+          <p id="tip"></p>
+          <small id="help"></small>
+        </div>
+      </section>
+      <noscript
+        >Enable JavaScript to use the city search, or open /api/weather?city=Patna to see JSON.</noscript
+      >
+      <footer>
+        <div id="credit"></div>
+        <span>Spring Boot <i>·</i> Spring AI</span>
+      </footer>
+    </main>
+  </body>
+</html>
